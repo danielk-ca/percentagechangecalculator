@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Percentage Change Calculator</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+
+    <style>
+
+/* Inter Variable Fonts */
+
+@font-face {
+    font-family: 'Inter Variable';
+    src: url('./fonts/InterVariable.woff2') format('woff2');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Inter Variable';
+    src: url('./fonts/InterVariable-Italic.woff2') format('woff2');
+    font-weight: 100 900;
+    font-style: italic;
+    font-display: swap;
+}
+
+        body {
+            font-family: 'Inter Variable';
+            background-color: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 20px;
+        }
+
+        .calculator-container {
+            background: #ffffff; /* White background for the calculator */
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+            width: 350px;
+            text-align: center; /* Center text */
+        }
+
+        h1 {
+            font-size: 1.75em;
+            margin-bottom: 20px;
+            color: #333; /* Darker text color */
+        }
+
+        label {
+            display: block;
+            margin: 10px 0 5px;
+            font-weight: 500; /* Medium font weight for labels */
+        }
+
+        input {
+            width: 92%;
+            padding: 12px;
+            border: 1px solid #ccc; /* Light gray border */
+            border-radius: 4px;
+            font-size: 1em;
+            margin-bottom: 15px; /* Spacing between inputs */
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background-color 0.3s;
+            margin-bottom: 10px; /* Space between buttons */
+        }
+
+        .calculate {
+            background-color: #28a745; /* Green button color */
+        }
+
+        .calculate:hover {
+            background-color: #218838; /* Darker green on hover */
+        }
+
+        .reset {
+            background-color: #dc3545; /* Red button color */
+        }
+
+        .reset:hover {
+            background-color: #c82333; /* Darker red on hover */
+        }
+
+        .result {
+            margin-top: 15px;
+            font-size: 1.2em;
+            color: rgb(0, 91, 212); /* Blue color for result */
+            min-height: 40px; /* Ensure space for result display */
+        }
+    </style>
+
+</head>
+<body>
+    <div class="calculator-container">
+        <h2>Percentage Change Calculator</h2>
+        <div class="calculator">
+            <label for="originalValue">Initial Value:</label>
+            <input type="number" id="originalValue" placeholder="Enter Initial Value" required>
+            
+            <label for="newValue">Final Value:</label>
+            <input type="number" id="newValue" placeholder="Enter Final Value" required>
+            
+            <button id="calculateBtn" class="calculate">Calculate</button>
+            <button id="resetBtn" class="reset">Reset</button>
+            
+            <div class="result" id="result">
+                <!-- Result will be displayed here -->
+            </div>
+        </div>
+    </div>
+
+<script>
+    function performCalculation() {
+        const originalValue = parseFloat(document.getElementById('originalValue').value);
+        const newValue = parseFloat(document.getElementById('newValue').value);
+
+        if (isNaN(originalValue) || isNaN(newValue)) {
+            document.getElementById('result').innerText = "Please enter valid numbers.";
+            return;
+        }
+
+        const difference = newValue - originalValue;
+        const percentageChange = ((difference) / originalValue) * 100;
+
+        document.getElementById('result').innerText = 
+            `Percentage Change: ${percentageChange.toFixed(2)}%\n\nDifference: ${difference.toFixed(2)}`;    
+    }
+
+    // Button click
+    document.getElementById('calculateBtn').addEventListener('click', performCalculation);
+
+    // Enter key press in either input
+    document.getElementById('originalValue').addEventListener('keydown', function(event) {
+        if (event.key === 'Enter') {
+            performCalculation();
+        }
+    });
+
+    document.getElementById('newValue').addEventListener('keydown', function(event) {
+        if (event.key === 'Enter') {
+            performCalculation();
+        }
+    });
+
+    // Reset button
+    document.getElementById('resetBtn').addEventListener('click', function() {
+        document.getElementById('originalValue').value = '';
+        document.getElementById('newValue').value = '';
+        document.getElementById('result').innerText = '';
+    });
+</script>
+
+</body>
+</html>
